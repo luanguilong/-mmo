@@ -1,0 +1,23 @@
+[
+  {
+    "Name": "新建配置文件",
+    "Projects": [
+      {
+        "Path": "CenterServer\\01_CenterServer.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "LoginServer\\02_LoginServer.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "03_GameServer\\03_GameServer.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "04_GateServer\\04_GateServer.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

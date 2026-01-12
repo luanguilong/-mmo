@@ -1,0 +1,12 @@
+# 忽略编译输出目录
+[Bb]in/
+[Oo]bj/
+
+# 忽略NuGet包目录
+packages/
+
+# 忽略IDE和编辑器文件
+.vs/
+*.user
+*.suo
+*.csproj.user
