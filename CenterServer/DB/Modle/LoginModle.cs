@@ -3,6 +3,7 @@ using Org.BouncyCastle.Tls;
 using SqlSugar;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -31,58 +32,69 @@ public class LoginModle
         }
         else
         {
-            // 创建新角色
-            RoleTable role = new RoleTable()
+            //获取当前创建的职业信息
+            JobInfo jobInfo = LubanMGR.Instance.GetjobInfoByid(req.JobId);
+            if (jobInfo != null)
             {
-                AccountID = req.AccountId,
-                Money = 10000, // 默认0，买东西测试
-                NickName = req.Nickname,
-                JobID = req.JobId,
-                Level = 1,
-                Exp = 0,
-                SkillUpPoint = 6, // 技能升级点，默认1，用于测试
-                MaxHP = 1000,
-                CurHP = 1000,
-                MaxMP = 2000,
-                CurMP = 1000,
-                Atk = 12,
-                Def = 12,
-                Crit = 12,
-                Dodeg = 12,
-                Hit = 12,
-                Penet = 12,
-                Pos = "",//角色默认位置
-                CameraOffset = "",
-                MapId = 1,
-                ServerId = req.GameServerId,
-                CreateDate = DateTime.Now,
-                UpdateDate = DateTime.Now,
-            };
 
-            //插入角色数据，返回插入时的id作为角色id
-            int id = _db.Insertable(role).ExecuteReturnIdentity();
-            if (id > 0)
-            {
-                //为角色创建技能信息
-                CreateRoleSkillInfo(id, role.JobID, role.ServerId);
+                // 创建新角色
+                RoleTable role = new RoleTable()
+                {
+                    AccountID = req.AccountId,
+                    Money = 10000, // 默认0，买东西测试
+                    NickName = req.Nickname,
+                    JobID = req.JobId,
+                    Level = 1,
+                    Exp = 0,
+                    SkillUpPoint = 6, // 技能升级点，默认1，用于测试
+                    MaxHP = jobInfo.HP,
+                    CurHP = jobInfo.HP,
+                    MaxMP = jobInfo.MP,
+                    CurMP = jobInfo.MP,
+                    Atk = jobInfo.Atk,
+                    Def = jobInfo.Def,
+                    Crit = jobInfo.Crit,
+                    Dodeg = jobInfo.Crit,
+                    Hit = jobInfo.Hit,
+                    Penet = jobInfo.Penet,
+                    Pos = jobInfo.BornPos,//角色默认位置
+                    CameraOffset = jobInfo.CameraOffset,
+                    MapId = 1,
+                    ServerId = req.GameServerId,
+                    CreateDate = DateTime.Now,
+                    UpdateDate = DateTime.Now,
+                };
 
-                //为角色创建背包信息
-                CreateRoleKnapsackInfo(id);
+                //插入角色数据，返回插入时的id作为角色id
+                int id = _db.Insertable(role).ExecuteReturnIdentity();
+                if (id > 0)
+                {
+                    //为角色创建技能信息
+                    CreateRoleSkillInfo(id, role.JobID, role.ServerId);
 
-                //为角色创建穿戴装备信息
-                CreateRoleWearEquipInfo(id);
+                    //为角色创建背包信息
+                    CreateRoleKnapsackInfo(id);
+
+                    //为角色创建穿戴装备信息
+                    CreateRoleWearEquipInfo(id);
 
 
-                ret.RoleId = id;
-                ret.Nickname = role.NickName;
-                ret.JobId = role.JobID;
-                ret.Level = role.Level;
+                    ret.RoleId = id;
+                    ret.Nickname = role.NickName;
+                    ret.JobId = role.JobID;
+                    ret.Level = role.Level;
 
+                }
+                else
+                {
+                    ret.CmdCode = CmdCode.ServerError;
+                }
             }
             else
             {
-                ret.CmdCode = CmdCode.ServerError;
+                ret.CmdCode = CmdCode.ReqParamError;//请求参数错误
             }
+
         }
         return ret;
     }
@@ -101,15 +113,15 @@ public class LoginModle
         //创建角色默认的穿戴装备信息数据
         //创建装备格子数据
         StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < 10; i++) //100个格子
+        for (int i = 0; i < 12; i++)
         {
-            if (i == 9)
+            if (i == 11)
             {
-                sb.Append($"{0},{0}");
+                sb.Append($"{0},{10 + i}");
             }
             else
             {
-                sb.Append($"{0},{0}|"); //物品id为0，数量为0表示空格子,并且加分割符代表下一个分割
+                sb.Append($"{0},{10 + i}|"); //物品id为0，数量为0表示空格子,并且加分割符代表下一个分割
             }
         }
         roleWearEquipTable.wearEquip = sb.ToString();
@@ -303,20 +315,32 @@ public class LoginModle
                 else
                 {
                     //账号是否已经登录
-                    //登录成功
-                    GameServerTable gameServer = _db.Queryable<GameServerTable>().Where(v => v.Id == accountTable.LastLoginServerId).First();
-                    if (gameServer != null)
+                    if (Center_Global.Instance._acctLst.Contains(accountTable.Id))
                     {
-                        ret.GameServers = new GameServer()
+                        //登录成功
+                        GameServerTable gameServer = _db.Queryable<GameServerTable>().Where(v => v.Id == accountTable.LastLoginServerId).First();
+                        if (gameServer != null)
                         {
-                            ServerId = gameServer.Id,
-                            ServerName = gameServer.ServerName,
-                            RunState = gameServer.RunState,
-                            IsNew = gameServer.IsNew,
-                            IpHost = gameServer.IPHost,
-                            Prot = gameServer.Port,
-                        };
+                            ret.GameServers = new GameServer()
+                            {
+                                ServerId = gameServer.Id,
+                                ServerName = gameServer.ServerName,
+                                RunState = gameServer.RunState,
+                                IsNew = gameServer.IsNew,
+                                IpHost = gameServer.IPHost,
+                                Prot = gameServer.Port,
+                            };
+                        }
+                        // ret.AccountId = accountTable.Id;
+                        //Center_Global.Instance._acctLst.Add(accountTable.Id);
                     }
+                    else
+                    {
+                        //用户已经登录
+                        ret.CmdCode = CmdCode.AcctHasLogin;
+                        Center_Global.Instance._acctLst.Add(accountTable.Id);
+                    }
+
 
                     ret.AccountId = accountTable.Id;
                 }
@@ -426,6 +450,7 @@ public class LoginModle
             {
                 RoleId = role.Id,
                 Nickname = role.NickName,
+                AccountId = role.AccountID,
                 Level = role.Level,
                 MaxHp = role.MaxHP,
                 CurrHp = role.CurHP,
@@ -445,7 +470,7 @@ public class LoginModle
             MainRoleInfo mainRoleInfo = new MainRoleInfo()
             {
                 BaseInfo = baseInfo,
-                AccountId = role.AccountID,
+
                 Money = role.Money,
 
                 Exp = role.Exp,
@@ -456,6 +481,9 @@ public class LoginModle
 
 
             ret.MainRoleInfo = mainRoleInfo;
+            //存储当前开始游戏的角色信息数据
+            Center_Global.Instance.AddRole(role.Id, mainRoleInfo);
+            LogMsg.Info($"Center_Global.AddRole完成添加角色: ID={role.Id}, 当前总角色数={Center_Global.Instance._acctLst.Count()}");
         }
         else
         {
@@ -464,7 +492,7 @@ public class LoginModle
 
         return ret;
     }
-    //更新角色信息
+    //更新角色信息,当前角色和用户退出了游戏
     internal void UpdateRoleInfo(MainRoleInfo mainRoleInfo)
     {
         RoleTable role = _db.Queryable<RoleTable>().Where(v => v.Id == mainRoleInfo.BaseInfo.RoleId).First();
@@ -495,6 +523,15 @@ public class LoginModle
             role.ServerId = mainRoleInfo.ServerId;
 
             role.UpdateDate = DateTime.Now;
+
+            //清除当前玩家信息数据
+            Center_Global.Instance.RemoveRole(role.Id);
+            //清除当前用户数据
+            if (Center_Global.Instance._acctLst.Contains(role.AccountID))
+            {
+                Center_Global.Instance._acctLst.Remove(role.AccountID);
+            }
+
 
             _db.Updateable(role).ExecuteCommand();
 

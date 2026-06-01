@@ -63,6 +63,18 @@ public class NetServer
 
             //开始接收客户端数据
             Session session = new Session(_cmdDic, _client);
+
+            // 生成SessionId
+            int sessionId = SessionMgr.Instance.GetInstanceInter();
+
+            // 设置SessionId
+            session.SessionId = sessionId;
+
+            // 添加到SessionMgr
+            SessionMgr.Instance.AddSession(session, sessionId);
+
+            LogMsg.Info($"新Unity客户端连接: SessionId={sessionId}, RemoteEndPoint={clientSocket.RemoteEndPoint}");
+
             session.ReceiveData(clientSocket);//每一个session代表每一个连接的客户端
 
             //当处理完成当前客户端连接后，继续处理下一个客户端的连接请求
@@ -79,5 +91,7 @@ public class NetServer
     {
         _cmdDic.Add(cmd, container);
     }
+
+
 }
 

@@ -35,6 +35,14 @@ public class ServerBase
         _socket.BeginReceive(_buffer, 0, _buffer.Length, SocketFlags.None, OnReceiveCB, null);
     }
 
+    // 添加这个属性
+    public bool IsConnected
+    {
+        get
+        {
+            return _socket != null && _socket.Connected;
+        }
+    }
 
     //处理服务端发来的数据
     private void OnReceiveCB(IAsyncResult ar)
@@ -111,6 +119,25 @@ public class ServerBase
     {
         try
         {
+            // 添加这个检查！
+            if (basePackage == null)
+            {
+                LogMsg.Info("SendData Error: basePackage is null!");
+                return;
+            }
+            // 第2行：检查socket
+            if (_socket == null)
+            {
+                LogMsg.Info("SendData: _socket is null!");
+                return;
+            }
+            // 第3行：检查连接状态
+            if (!_socket.Connected)
+            {
+                LogMsg.Info($"SendData: Socket未连接，RemoteEndPoint={_socket.RemoteEndPoint}");
+                return;
+            }
+
             if (protoCode != -1)
             {
                 basePackage.ProtoCode = protoCode;
@@ -121,10 +148,21 @@ public class ServerBase
                 basePackage.Data = data;
             }
             LogMsg.Info($"{_socket.RemoteEndPoint}发送了数据::{basePackage.ToString()}");
+            // 第5行：发送数据
+            byte[] sendBytes = NetUtils.Instance.MakeData(basePackage.ToByteArray());
+            if (sendBytes != null && sendBytes.Length > 0)
+            {
+                _socket.Send(sendBytes);
+            }
 
-            _socket.Send(NetUtils.Instance.MakeData(basePackage.ToByteArray()));
+            // _socket.Send(NetUtils.Instance.MakeData(basePackage.ToByteArray()));
         }
-        catch (Exception ex) { Console.WriteLine(ex.Message); }
+        catch (Exception ex)
+        {
+            LogMsg.Info($"SendData异常: {ex.Message}\nStackTrace: {ex.StackTrace}");
+            // 发生异常时断开连接
+            Disconnect();
+        }
     }
 
     public void SendData(int protoCode = -1, ByteString data = null)

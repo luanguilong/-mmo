@@ -12,162 +12,163 @@ using Luban;
 
 namespace cfg
 {
-public sealed partial class ItemInfo : Luban.BeanBase
-{
-    public ItemInfo(ByteBuf _buf) 
+    public sealed partial class ItemInfo : Luban.BeanBase
     {
-        Id = _buf.ReadInt();
-        Name = _buf.ReadString();
-        Type = _buf.ReadInt();
-        Grade = _buf.ReadInt();
-        Icon = _buf.ReadString();
-        Attribute = _buf.ReadString();
-        Desc = _buf.ReadString();
-        NeedLevel = _buf.ReadInt();
-        Job = _buf.ReadInt();
-        Price = _buf.ReadInt();
-        Source = _buf.ReadString();
-        BCanBeStacked = _buf.ReadInt();
-        BCanBind = _buf.ReadInt();
-        StrongGrade = _buf.ReadInt();
-        HP = _buf.ReadInt();
-        MP = _buf.ReadInt();
-        Atk = _buf.ReadInt();
-        Def = _buf.ReadInt();
-        Crit = _buf.ReadInt();
-        Dodeg = _buf.ReadInt();
-        Hit = _buf.ReadInt();
-        Penet = _buf.ReadInt();
-    }
+        public ItemInfo() { }
+        public ItemInfo(ByteBuf _buf)
+        {
+            Id = _buf.ReadInt();
+            Name = _buf.ReadString();
+            Type = _buf.ReadInt();
+            Grade = _buf.ReadInt();
+            Icon = _buf.ReadString();
+            Attribute = _buf.ReadString();
+            Desc = _buf.ReadString();
+            NeedLevel = _buf.ReadInt();
+            Job = _buf.ReadInt();
+            Price = _buf.ReadInt();
+            Source = _buf.ReadString();
+            BCanBeStacked = _buf.ReadInt();
+            BCanBind = _buf.ReadInt();
+            StrongGrade = _buf.ReadInt();
+            HP = _buf.ReadInt();
+            MP = _buf.ReadInt();
+            Atk = _buf.ReadInt();
+            Def = _buf.ReadInt();
+            Crit = _buf.ReadInt();
+            Dodeg = _buf.ReadInt();
+            Hit = _buf.ReadInt();
+            Penet = _buf.ReadInt();
+        }
 
-    public static ItemInfo DeserializeItemInfo(ByteBuf _buf)
-    {
-        return new ItemInfo(_buf);
-    }
+        public static ItemInfo DeserializeItemInfo(ByteBuf _buf)
+        {
+            return new ItemInfo(_buf);
+        }
 
-    /// <summary>
-    /// 物品ID
-    /// </summary>
-    public readonly int Id;
-    /// <summary>
-    /// 物品名称
-    /// </summary>
-    public readonly string Name;
-    /// <summary>
-    /// 物品类型
-    /// </summary>
-    public readonly int Type;
-    /// <summary>
-    /// 物品等级
-    /// </summary>
-    public readonly int Grade;
-    /// <summary>
-    /// 物品图标
-    /// </summary>
-    public readonly string Icon;
-    /// <summary>
-    /// 物品属性
-    /// </summary>
-    public readonly string Attribute;
-    /// <summary>
-    /// 物品简介
-    /// </summary>
-    public readonly string Desc;
-    /// <summary>
-    /// 使用物品所需等级
-    /// </summary>
-    public readonly int NeedLevel;
-    /// <summary>
-    /// 所需职业
-    /// </summary>
-    public readonly int Job;
-    /// <summary>
-    /// 买入价格
-    /// </summary>
-    public readonly int Price;
-    /// <summary>
-    /// 物品来源
-    /// </summary>
-    public readonly string Source;
-    /// <summary>
-    /// 是否可以叠加
-    /// </summary>
-    public readonly int BCanBeStacked;
-    /// <summary>
-    /// 是否绑定
-    /// </summary>
-    public readonly int BCanBind;
-    /// <summary>
-    /// 强化等级
-    /// </summary>
-    public readonly int StrongGrade;
-    /// <summary>
-    /// 生命值
-    /// </summary>
-    public readonly int HP;
-    /// <summary>
-    /// 法力值
-    /// </summary>
-    public readonly int MP;
-    /// <summary>
-    /// 攻击力
-    /// </summary>
-    public readonly int Atk;
-    /// <summary>
-    /// 防御力
-    /// </summary>
-    public readonly int Def;
-    /// <summary>
-    /// 暴击率
-    /// </summary>
-    public readonly int Crit;
-    /// <summary>
-    /// 闪避
-    /// </summary>
-    public readonly int Dodeg;
-    /// <summary>
-    /// 命中
-    /// </summary>
-    public readonly int Hit;
-    /// <summary>
-    /// 穿透
-    /// </summary>
-    public readonly int Penet;
-   
-    public const int __ID__ = 1241839233;
-    public override int GetTypeId() => __ID__;
+        /// <summary>
+        /// 物品ID
+        /// </summary>
+        public readonly int Id;
+        /// <summary>
+        /// 物品名称
+        /// </summary>
+        public readonly string Name;
+        /// <summary>
+        /// 物品类型
+        /// </summary>
+        public readonly int Type;
+        /// <summary>
+        /// 物品等级
+        /// </summary>
+        public readonly int Grade;
+        /// <summary>
+        /// 物品图标
+        /// </summary>
+        public readonly string Icon;
+        /// <summary>
+        /// 物品属性
+        /// </summary>
+        public readonly string Attribute;
+        /// <summary>
+        /// 物品简介
+        /// </summary>
+        public readonly string Desc;
+        /// <summary>
+        /// 使用物品所需等级
+        /// </summary>
+        public readonly int NeedLevel;
+        /// <summary>
+        /// 所需职业
+        /// </summary>
+        public readonly int Job;
+        /// <summary>
+        /// 买入价格
+        /// </summary>
+        public readonly int Price;
+        /// <summary>
+        /// 物品来源
+        /// </summary>
+        public readonly string Source;
+        /// <summary>
+        /// 是否可以叠加
+        /// </summary>
+        public readonly int BCanBeStacked;
+        /// <summary>
+        /// 是否绑定
+        /// </summary>
+        public readonly int BCanBind;
+        /// <summary>
+        /// 强化等级
+        /// </summary>
+        public readonly int StrongGrade;
+        /// <summary>
+        /// 生命值
+        /// </summary>
+        public readonly int HP;
+        /// <summary>
+        /// 法力值
+        /// </summary>
+        public readonly int MP;
+        /// <summary>
+        /// 攻击力
+        /// </summary>
+        public readonly int Atk;
+        /// <summary>
+        /// 防御力
+        /// </summary>
+        public readonly int Def;
+        /// <summary>
+        /// 暴击率
+        /// </summary>
+        public readonly int Crit;
+        /// <summary>
+        /// 闪避
+        /// </summary>
+        public readonly int Dodeg;
+        /// <summary>
+        /// 命中
+        /// </summary>
+        public readonly int Hit;
+        /// <summary>
+        /// 穿透
+        /// </summary>
+        public readonly int Penet;
 
-    public  void ResolveRef(Tables tables)
-    {
-    }
+        public const int __ID__ = 1241839233;
+        public override int GetTypeId() => __ID__;
 
-    public override string ToString()
-    {
-        return "{ "
-        + "Id:" + Id + ","
-        + "Name:" + Name + ","
-        + "Type:" + Type + ","
-        + "Grade:" + Grade + ","
-        + "Icon:" + Icon + ","
-        + "Attribute:" + Attribute + ","
-        + "Desc:" + Desc + ","
-        + "NeedLevel:" + NeedLevel + ","
-        + "Job:" + Job + ","
-        + "Price:" + Price + ","
-        + "Source:" + Source + ","
-        + "bCanBeStacked:" + BCanBeStacked + ","
-        + "bCanBind:" + BCanBind + ","
-        + "StrongGrade:" + StrongGrade + ","
-        + "HP:" + HP + ","
-        + "MP:" + MP + ","
-        + "Atk:" + Atk + ","
-        + "Def:" + Def + ","
-        + "Crit:" + Crit + ","
-        + "Dodeg:" + Dodeg + ","
-        + "Hit:" + Hit + ","
-        + "Penet:" + Penet + ","
-        + "}";
+        public void ResolveRef(Tables tables)
+        {
+        }
+
+        public override string ToString()
+        {
+            return "{ "
+            + "Id:" + Id + ","
+            + "Name:" + Name + ","
+            + "Type:" + Type + ","
+            + "Grade:" + Grade + ","
+            + "Icon:" + Icon + ","
+            + "Attribute:" + Attribute + ","
+            + "Desc:" + Desc + ","
+            + "NeedLevel:" + NeedLevel + ","
+            + "Job:" + Job + ","
+            + "Price:" + Price + ","
+            + "Source:" + Source + ","
+            + "bCanBeStacked:" + BCanBeStacked + ","
+            + "bCanBind:" + BCanBind + ","
+            + "StrongGrade:" + StrongGrade + ","
+            + "HP:" + HP + ","
+            + "MP:" + MP + ","
+            + "Atk:" + Atk + ","
+            + "Def:" + Def + ","
+            + "Crit:" + Crit + ","
+            + "Dodeg:" + Dodeg + ","
+            + "Hit:" + Hit + ","
+            + "Penet:" + Penet + ","
+            + "}";
+        }
     }
-}
 }
 

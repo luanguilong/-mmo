@@ -10,7 +10,8 @@ internal class DBMgr : Singleton<DBMgr>
     {
         ConnectionConfig connectionConfig = new ConnectionConfig()
         {
-            ConnectionString = "Server=localhost;Port=3306;DataBase=gm_game;User=root;Password=123456;",
+            // 本地运行前请修改为你的 MySQL 连接信息
+            ConnectionString = "Server=localhost;Port=3306;DataBase=gm_game;User=root;Password=YOUR_PASSWORD;",
             DbType = DbType.MySql,
             IsAutoCloseConnection = true,
         };

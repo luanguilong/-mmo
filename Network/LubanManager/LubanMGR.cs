@@ -12,6 +12,8 @@ public class LubanMGR : Singleton<LubanMGR>
     private Dictionary<int, Skillinfo> _skillInfoDic;
     private Dictionary<int, NpcInfo> _NpcInfoDic;
     private Dictionary<int, ItemInfo> _itemInfoDic;
+    private Dictionary<int, JobInfo> _jobInfoDic;
+    private Dictionary<int, MonsterInfo> _monsterInfoDic;
     public void Init()
     {
         Tables tables = new Tables((string file) => new Luban.ByteBuf(File.ReadAllBytes(
@@ -20,6 +22,8 @@ public class LubanMGR : Singleton<LubanMGR>
         _skillInfoDic = tables.TbSkillinfo.DataMap;
         _NpcInfoDic = tables.TbNpcInfo.DataMap;
         _itemInfoDic = tables.TbItemInfo.DataMap;
+        _jobInfoDic = tables.TbJobInfo.DataMap;
+        _monsterInfoDic = tables.TbMonsterInfo.DataMap;
     }
 
     #region 技能相关方法
@@ -82,6 +86,40 @@ public class LubanMGR : Singleton<LubanMGR>
         if (_itemInfoDic.ContainsKey(itemId))
         {
             return _itemInfoDic[itemId];
+        }
+        return null;
+    }
+    #endregion
+
+    #region 获取职业相关方法
+    public Dictionary<int, JobInfo> GetJobInfo()
+    {
+        return _jobInfoDic;
+    }
+
+    public JobInfo GetjobInfoByid(int jobId)
+    {
+        if (_jobInfoDic.ContainsKey(jobId))
+        {
+            return (_jobInfoDic[jobId]);
+        }
+        return null;
+    }
+
+    #endregion
+
+    #region 获取怪兽相关信息方法
+
+    public Dictionary<int, MonsterInfo> GetMonsterInfo()
+    {
+        return _monsterInfoDic;
+    }
+
+    public MonsterInfo GetMonsterInfoById(int monsterId)
+    {
+        if (_monsterInfoDic.ContainsKey(monsterId))
+        {
+            return _monsterInfoDic[monsterId];
         }
         return null;
     }

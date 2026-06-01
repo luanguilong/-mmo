@@ -39,7 +39,14 @@ public class SessionMgr : Singleton<SessionMgr>
         {
             return _sessionDic[sessionId];
         }
+
         return null;
+
+        //if (_sessionDic.ContainsKey(sessionId))
+        //{
+        //    return _sessionDic[sessionId];
+        //}
+        //return null;
     }
 
     public int GetSessionCount()//返回的所有的连接session
@@ -50,5 +57,6 @@ public class SessionMgr : Singleton<SessionMgr>
     {
         return Interlocked.Increment(ref _instanceInter);
     }
+
 
 }

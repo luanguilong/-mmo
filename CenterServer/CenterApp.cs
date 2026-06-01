@@ -21,6 +21,7 @@ namespace CenterServer
             SqlSugarClient db = DBMgr.Instance.InitDB();
 
             LubanMGR.Instance.Init();
+            Center_Global.Instance.Init();
 
             //Dictionary<int, Skillinfo> dic = LubanMGR.Instance.GetSkillInfos();
             //foreach (var item in dic)
@@ -39,12 +40,14 @@ namespace CenterServer
             server.RegistCommand(NetDefine.CMD_CreateRoleCode, loginCtrl);//创建角色接口指令集
             server.RegistCommand(NetDefine.CMD_StartGameCode, loginCtrl);
 
+
             server.RegistCommand(NetDefine.CMD_UpdateRoleInfoCode, loginCtrl);
             server.RegistCommand(NetDefine.CMD_UpdateRoleSkillInfoCode, loginCtrl);
             server.RegistCommand(NetDefine.CMD_UpdateRoleWearEquipInfoCode, loginCtrl);
             server.RegistCommand(NetDefine.CMD_UpdateRoleKnapsackInfoCode, loginCtrl);
 
             server.RegistCommand(NetDefine.CMD_EnterWorldCode, roleCtrl);//角色进入游戏世界请求指令集
+            server.RegistCommand(NetDefine.CMD_UpgradeSkillReqCode, roleCtrl);
 
             while (true)
             {

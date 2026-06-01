@@ -56,11 +56,16 @@
     <Compile Include="Common\ExUtils.cs" />
     <Compile Include="Common\LogMsg.cs" />
     <Compile Include="Common\Singleton.cs" />
+    <Compile Include="Common\SkillUpgradeSessionManager.cs" />
     <Compile Include="LubanManager\Codes\ItemInfo.cs" />
+    <Compile Include="LubanManager\Codes\JobInfo.cs" />
+    <Compile Include="LubanManager\Codes\MonsterInfo.cs" />
     <Compile Include="LubanManager\Codes\NpcInfo.cs" />
     <Compile Include="LubanManager\Codes\Skillinfo.cs" />
     <Compile Include="LubanManager\Codes\Tables.cs" />
     <Compile Include="LubanManager\Codes\TbItemInfo.cs" />
+    <Compile Include="LubanManager\Codes\TbJobInfo.cs" />
+    <Compile Include="LubanManager\Codes\TbMonsterInfo.cs" />
     <Compile Include="LubanManager\Codes\TbNpcInfo.cs" />
     <Compile Include="LubanManager\Codes\TbSkillinfo.cs" />
     <Compile Include="LubanManager\LubanLib\BeanBase.cs" />
@@ -82,6 +87,8 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="LubanManager\TB\tbiteminfo.bytes" />
+    <None Include="LubanManager\TB\tbjobinfo.bytes" />
+    <None Include="LubanManager\TB\tbmonsterinfo.bytes" />
     <None Include="LubanManager\TB\tbnpcinfo.bytes" />
     <None Include="LubanManager\TB\tbskillinfo.bytes" />
     <None Include="packages.config" />

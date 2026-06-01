@@ -36,18 +36,6 @@ internal class Game_LoginCtrl : IContainer
         StartGameRet ret = StartGameRet.Parser.ParseFrom(basePackage.Data);
         LogMsg.Info("OnstartGameResultHandle:" + ret.ToString());
 
-        if (ret != null && ret.CmdCode == CmdCode.Succe)
-        {
-            OnlineRole onlineRole = new OnlineRole()
-            {
-                unitySessionId = basePackage.UnitySessionId,
-                GetSessionId = basePackage.GateSessionId,
-                MRinfo = ret.MainRoleInfo,
-            };
-            //存储当前玩家数据到服务端
-            Game_Global.Instance.AddOnLineRole(ret.MainRoleInfo.BaseInfo.RoleId, onlineRole);
-        }
-
         //把结果数据返回网关端
         session.SendData(basePackage);
     }
@@ -119,6 +107,9 @@ internal class Game_LoginCtrl : IContainer
             serverBase._client.SendData(basePackage, NetDefine.CMD_UpdateRoleKnapsackInfoCode, onlineRole.KnapsackInfo.ToByteString());
             //4.发送穿戴装备数据给中心服务器
             serverBase._client.SendData(basePackage, NetDefine.CMD_UpdateRoleWearEquipInfoCode, onlineRole.WearEquipInfo.ToByteString());
+            //当前要退出游戏的角色数据，同步给其他所有游戏玩家
+            Game_WorldBC.Instance.RoleExitGameWorldBC(onlineRole.MRinfo);
+
             //5.移除当前在线玩家数据
             Game_Global.Instance.RemoveOnLineRole(req.RoleId);
         }

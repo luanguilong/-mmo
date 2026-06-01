@@ -14,12 +14,16 @@ namespace cfg
 public partial class Tables
 {
     public TbItemInfo TbItemInfo {get; }
+    public TbJobInfo TbJobInfo {get; }
+    public TbMonsterInfo TbMonsterInfo {get; }
     public TbNpcInfo TbNpcInfo {get; }
     public TbSkillinfo TbSkillinfo {get; }
 
     public Tables(System.Func<string, ByteBuf> loader)
     {
         TbItemInfo = new TbItemInfo(loader("tbiteminfo"));
+        TbJobInfo = new TbJobInfo(loader("tbjobinfo"));
+        TbMonsterInfo = new TbMonsterInfo(loader("tbmonsterinfo"));
         TbNpcInfo = new TbNpcInfo(loader("tbnpcinfo"));
         TbSkillinfo = new TbSkillinfo(loader("tbskillinfo"));
         ResolveRef();
@@ -28,6 +32,8 @@ public partial class Tables
     private void ResolveRef()
     {
         TbItemInfo.ResolveRef(this);
+        TbJobInfo.ResolveRef(this);
+        TbMonsterInfo.ResolveRef(this);
         TbNpcInfo.ResolveRef(this);
         TbSkillinfo.ResolveRef(this);
     }

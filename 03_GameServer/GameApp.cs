@@ -14,6 +14,17 @@ namespace _03_GameServer
 
             //游戏逻辑客户端器 去连接中心服务器
             NetClient client = new NetClient(NetDefine.IPHost, NetDefine.CenterServerPort, ClientType.GameServer);
+            client.OnConnSucceed = () =>
+            {
+                Console.WriteLine("连接中心服务器成功");
+            };
+            client.OnConnFailed = () =>
+            {
+                Console.WriteLine("连接中心服务器失败，5秒后重试...");
+                Thread.Sleep(5000);
+                client.StartConnect();
+            };
+
             client.StartConnect();
 
             //游戏逻辑服务器，开启服务器
@@ -22,6 +33,8 @@ namespace _03_GameServer
 
             Game_Global.Instance.Init();
             LubanMGR.Instance.Init();
+            MonsterMGR monsterMGR = new MonsterMGR();
+            monsterMGR.init();
 
             Game_LoginCtrl loginCtrl = new Game_LoginCtrl();
             Game_RoleCtrl roleCtrl = new Game_RoleCtrl();
@@ -37,14 +50,26 @@ namespace _03_GameServer
 
             server.RegistCommand(NetDefine.CMD_EnterWorldCode, roleCtrl);
             server.RegistCommand(NetDefine.CMD_RoleBuyItemCode, roleCtrl);
+            server.RegistCommand(NetDefine.CMD_RoleKnapsackSlotMoveCode, roleCtrl);
+            server.RegistCommand(NetDefine.CMD_RoleKnapsackItemSplitCode, roleCtrl);
+            server.RegistCommand(NetDefine.CMD_RoleKnapsackClearUpCode, roleCtrl);
+            server.RegistCommand(NetDefine.CMD_RolePutOnEquipCode, roleCtrl);
+            server.RegistCommand(NetDefine.CMD_RoleUnloadEquipCode, roleCtrl);
+            server.RegistCommand(NetDefine.CMD_RoleMoveCode, roleCtrl);
+            server.RegistCommand(NetDefine.CMD_SyncOtherRoleChangState, roleCtrl);
+            server.RegistCommand(NetDefine.CMD_RoleChangStateCOde, roleCtrl);
+            server.RegistCommand(NetDefine.CMD_UpgradeSkillReqCode, roleCtrl);
 
             client.RegistCommand(NetDefine.CMD_RoleSkillInfoCode, roleCtrl);
             client.RegistCommand(NetDefine.CMD_RoleKnapsackInfoCode, roleCtrl);
             client.RegistCommand(NetDefine.CMD_RoleWearEquipInfoCode, roleCtrl);
+            client.RegistCommand(NetDefine.CMD_EnterWorldCode, roleCtrl);
+            client.RegistCommand(NetDefine.CMD_UpgradeSkillRetCode, roleCtrl);
 
             while (true)
             {
-                Thread.Sleep(1);
+                monsterMGR.UPdate();
+                Thread.Sleep(10);
             }
         }
     }

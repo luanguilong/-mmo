@@ -92,6 +92,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Center_Global.cs" />
     <Compile Include="Ctrl\Center_LoginCtrl.cs" />
     <Compile Include="Ctrl\Center_RoleCtrl.cs" />
     <Compile Include="DB\DBMgr.cs" />

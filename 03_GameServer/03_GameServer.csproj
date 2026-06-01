@@ -41,6 +41,8 @@
     <Compile Include="GameApp.cs" />
     <Compile Include="Game_Global.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Robot\MonsterMGR.cs" />
+    <Compile Include="Robot\MonsterThink.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />

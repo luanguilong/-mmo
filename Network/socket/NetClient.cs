@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Sockets;
@@ -22,6 +22,11 @@ public class NetClient : ServerBase
 
     //连接服务端失败回调
     public Action OnConnFailed;
+
+    // 新增：重连次数计数器
+    private int _reconnectAttempts = 0;
+    private const int MAX_RECONNECT_ATTEMPTS = 3;
+
     public NetClient(string ip, int port, ClientType clientType)
     {
         _host = ip;
@@ -66,6 +71,10 @@ public class NetClient : ServerBase
             LogMsg.Info($"连接服务端成功:{_socket.RemoteEndPoint}");
             //开始接收服务端发来的数据
             BeginReceive();
+
+            // 新增：连接成功时停止重连定时器
+            StopReconnectTimer();
+
         }
         catch (Exception ex)
         {
@@ -89,10 +98,9 @@ public class NetClient : ServerBase
             return;
         }
 
-        IContainer container = _cmdDic[basePackage.ProtoCode];
-        if (container == null)
+        if (!_cmdDic.TryGetValue(basePackage.ProtoCode, out IContainer container) || container == null)
         {
-            LogMsg.Info("command not regist");
+            LogMsg.Info($"command not regist, protoCode={basePackage.ProtoCode}");
             return;
         }
 
@@ -103,17 +111,43 @@ public class NetClient : ServerBase
     public override void Disconnect()//断开连接
     {
         OnConnFailed?.Invoke();
-        SetReconnectTimer();
+        //SetReconnectTimer();
+        // 修改：只在需要重连且当前是已连接状态时设置重连定时器
+        if (_isNeedReconn && _connState == ConnState.Connected)
+        {
+            SetReconnectTimer();
+        }
         base.Disconnect();
     }
     //设置重连时间
     private void SetReconnectTimer()
     {
+        if (!_isNeedReconn) return;
+
+        _reconnectAttempts++;
+        if (_reconnectAttempts > MAX_RECONNECT_ATTEMPTS)
+        {
+            Console.WriteLine("超过最大重连次数，停止重连");
+            StopReconnectTimer();
+            return;
+        }
+
         if (_reconnectTimer == null)
         {
             _reconnectTimer = new Timer(ReConn);
         }
-        _reconnectTimer.Change(3000, 10000);
+
+        // 修改：只执行一次，不重复
+        int delay = Math.Min(3000 * _reconnectAttempts, 10000);
+        _reconnectTimer.Change(delay, Timeout.Infinite);
+
+        Console.WriteLine($"将在 {delay}ms 后尝试第 {_reconnectAttempts} 次重连");
+
+        //if (_reconnectTimer == null)
+        //{
+        //    _reconnectTimer = new Timer(ReConn);
+        //}
+        //_reconnectTimer.Change(3000, 10000);
     }
 
     //断开重连
@@ -123,6 +157,16 @@ public class NetClient : ServerBase
         {
             StartConnect();
         }
+    }
+
+    // 新增：停止重连定时器
+    private void StopReconnectTimer()
+    {
+        if (_reconnectTimer != null)
+        {
+            _reconnectTimer.Change(Timeout.Infinite, Timeout.Infinite);
+        }
+        _reconnectAttempts = 0;
     }
 }
 

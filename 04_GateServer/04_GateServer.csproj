@@ -35,6 +35,7 @@
   <ItemGroup>
     <Compile Include="Ctrl\Gate_LoginCtrl.cs" />
     <Compile Include="Ctrl\Gate_RoleCtrl.cs" />
+    <Compile Include="Ctrl\Gate_SyncCtrl.cs" />
     <Compile Include="GateApp.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
