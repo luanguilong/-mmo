@@ -1,0 +1,30 @@
+# Unity generated (local only)
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Mm]emoryCaptures/
+.vs/
+*.csproj
+*.sln
+*.user
+*.suo
+
+# Local build / cache (not in Git)
+[Bb]undles/
+HybridCLRData/
+build/
+game/
+new/
+newnew/
+yoo/
+123/
+*_BackUpThisFolder_ButDontShipItWithYourGame/
+*_Data/
+*.exe
+
+# Art and binary assets stay on your machine only.
+# This repo tracks client SOURCE CODE under Assets (see README).

@@ -1,12 +1,30 @@
-# 忽略编译输出目录
+# 服务端编译输出
 [Bb]in/
 [Oo]bj/
 
-# 忽略NuGet包目录
-packages/
+# NuGet (server repo root only)
+/packages/
 
-# 忽略IDE和编辑器文件
+# IDE
 .vs/
 *.user
 *.suo
 *.csproj.user
+
+# Unity 客户端（Client/ 内由 Client/.gitignore 再过滤）
+Client/[Ll]ibrary/
+Client/[Tt]emp/
+Client/[Ll]ogs/
+Client/[Uu]ser[Ss]ettings/
+Client/[Bb]undles/
+Client/HybridCLRData/
+new/
+newnew/
+yoo/
+123/
+Client/new/
+Client/newnew/
+Client/yoo/
+Client/123/
+Client/*_BackUpThisFolder_ButDontShipItWithYourGame/
+Client/*_Data/
